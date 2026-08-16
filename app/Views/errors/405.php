@@ -1,0 +1,1 @@
+<span class="error-code">405</span><h1>Phương thức không được phép</h1><p>Đường dẫn tồn tại nhưng không hỗ trợ phương thức HTTP vừa gửi.</p><div class="error-actions"><a class="button" href="<?= e(url()) ?>">Về trang chủ</a><a class="error-secondary" href="javascript:history.back()">Quay lại</a></div>

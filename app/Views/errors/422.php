@@ -1,0 +1,1 @@
+<span class="error-code">422</span><h1>Dữ liệu không hợp lệ</h1><p>Vui lòng kiểm tra lại các trường đã nhập rồi gửi lại.</p><div class="error-actions"><a class="button" href="javascript:history.back()">Kiểm tra lại</a><a class="error-secondary" href="<?= e(url()) ?>">Trang chủ</a></div>

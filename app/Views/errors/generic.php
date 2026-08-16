@@ -1,0 +1,1 @@
+<span class="error-code"><?= e($status) ?></span><h1><?= e($title??'Đã có lỗi xảy ra') ?></h1><p><?= e($message??'Yêu cầu không thể được xử lý. Vui lòng thử lại sau.') ?></p><div class="error-actions"><a class="button" href="<?= e(url()) ?>">Về trang chủ</a><a class="error-secondary" href="javascript:history.back()">Quay lại</a></div>

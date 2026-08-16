@@ -1,0 +1,1 @@
+<span class="error-code">419</span><h1>Phiên làm việc hết hạn</h1><p>CSRF token không hợp lệ. Hãy tải lại trang rồi thực hiện lại thao tác.</p><div class="error-actions"><a class="button" href="<?= e(url()) ?>">Về trang chủ</a><a class="error-secondary" href="javascript:location.reload()">Tải lại</a></div>

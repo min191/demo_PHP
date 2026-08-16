@@ -1,0 +1,1 @@
+<span class="error-code">401</span><h1>Cần đăng nhập</h1><p>Phiên đăng nhập không tồn tại hoặc đã hết hạn.</p><div class="error-actions"><a class="button" href="<?= e(url('login')) ?>">Đăng nhập</a><a class="error-secondary" href="<?= e(url()) ?>">Trang chủ</a></div>

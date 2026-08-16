@@ -1,0 +1,1 @@
+<span class="error-code">403</span><h1>Không có quyền truy cập</h1><p>Bạn không có quyền truy cập trang này.</p><div class="error-actions"><a class="error-primary" href="<?= e(url()) ?>">Về trang chủ</a><a class="error-secondary" href="javascript:history.back()">Quay lại</a></div>

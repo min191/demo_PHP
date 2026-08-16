@@ -1,0 +1,8 @@
+<section class="author-dashboard">
+    <div class="page-heading"><div><span class="eyebrow">AUTHOR</span><h1>Dashboard của tôi</h1><p>Xin chào <?= e(auth()['full_name']??'') ?>, theo dõi tiến độ bài viết tại đây.</p></div><a class="button" href="<?= e(url('author/posts/create')) ?>">+ Viết bài mới</a></div>
+    <?php if($message=flash('success')):?><div class="alert alert-success"><?= e($message) ?></div><?php endif;?>
+    <div class="stats-grid">
+        <?php foreach(['total'=>'Tổng bài','draft'=>'Bản nháp','pending'=>'Chờ duyệt','published'=>'Đã xuất bản','rejected'=>'Bị từ chối'] as $key=>$label):?><article class="stat-card stat-<?= e($key) ?>"><span><?= e($label) ?></span><strong><?= e($stats[$key]) ?></strong></article><?php endforeach;?>
+    </div>
+    <section class="content-panel recent-panel"><div class="page-heading"><h2>Bài viết gần đây</h2><a href="<?= e(url('author/posts')) ?>">Xem tất cả →</a></div><div class="table-wrap"><table><thead><tr><th>Tiêu đề</th><th>Chuyên mục</th><th>Trạng thái</th><th>Cập nhật</th></tr></thead><tbody><?php foreach($recentPosts as $post):?><tr><td><strong><?= e($post['title']) ?></strong><?php if($post['status']==='REJECTED'):?><small class="rejection-reason"><?= e($post['rejection_reason']) ?></small><?php endif;?></td><td><?= e($post['category']) ?></td><td><span class="status status-<?= strtolower(e($post['status'])) ?>"><?= e($post['status']) ?></span></td><td><?= e(date('d/m/Y H:i',strtotime($post['updated_at']))) ?></td></tr><?php endforeach;?><?php if(!$recentPosts):?><tr><td colspan="4" class="empty">Bạn chưa có bài viết.</td></tr><?php endif;?></tbody></table></div></section>
+</section>

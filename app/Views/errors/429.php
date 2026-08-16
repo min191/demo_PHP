@@ -1,0 +1,1 @@
+<span class="error-code">429</span><h1>Quá nhiều yêu cầu</h1><p>Bạn đã thao tác quá nhanh. Vui lòng đợi một lúc trước khi thử lại.</p><div class="error-actions"><a class="button" href="<?= e(url()) ?>">Về trang chủ</a></div>

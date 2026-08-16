@@ -1,0 +1,1 @@
+<span class="error-code">404</span><h1>Không tìm thấy trang</h1><p>Trang bạn tìm kiếm không tồn tại hoặc đã bị xóa.</p><div class="error-actions"><a class="error-primary" href="<?= e(url()) ?>">Về trang chủ</a></div>

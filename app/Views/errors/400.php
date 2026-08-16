@@ -1,0 +1,1 @@
+<span class="error-code">400</span><h1>Yêu cầu không hợp lệ</h1><p>Dữ liệu gửi lên không đúng định dạng hoặc không thể được xử lý.</p><div class="error-actions"><a class="button" href="<?= e(url()) ?>">Về trang chủ</a><a class="error-secondary" href="javascript:history.back()">Quay lại</a></div>

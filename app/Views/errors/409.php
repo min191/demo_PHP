@@ -1,0 +1,1 @@
+<span class="error-code">409</span><h1>Trạng thái đã thay đổi</h1><p>Dữ liệu đã được người khác xử lý hoặc không còn ở trạng thái phù hợp.</p><div class="error-actions"><a class="button" href="<?= e(url()) ?>">Về trang chủ</a><a class="error-secondary" href="javascript:history.back()">Quay lại</a></div>

@@ -1,0 +1,1 @@
+<span class="error-code">500</span><h1>Đã xảy ra lỗi hệ thống</h1><p>Hệ thống đang gặp sự cố. Vui lòng thử lại sau ít phút.</p><div class="error-actions"><a class="error-primary" href="<?= e(url()) ?>">Về trang chủ</a><a class="error-secondary" href="javascript:location.reload()">Thử lại</a></div>

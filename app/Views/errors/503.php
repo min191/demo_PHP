@@ -1,0 +1,1 @@
+<span class="error-code">503</span><h1>Dịch vụ tạm thời gián đoạn</h1><p>Hệ thống đang bảo trì hoặc cơ sở dữ liệu chưa sẵn sàng. Vui lòng thử lại sau.</p><div class="error-actions"><a class="button" href="<?= e(url()) ?>">Thử lại</a></div>

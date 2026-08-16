@@ -1,0 +1,11 @@
+.env
+/public/uploads/*
+!/public/uploads/.gitkeep
+!/public/uploads/.htaccess
+/.idea/
+/.vscode/
+*.log
+/storage/sessions/*
+!/storage/sessions/.gitkeep
+.DS_Store
+Thumbs.db

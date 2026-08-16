@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="vi"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="HNMU News - Cổng tin tức công nghệ, giáo dục và sinh viên."><meta name="csrf-token" content="<?= e(csrf_token()) ?>">
+<title><?= e($title??'HNMU News') ?> | <?= e(config('app.name')) ?></title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<?php foreach(['app.css','phase9.css','phase10.css','dashboard-figma.css','public-figma.css','homepage-sections.css','figma-pages.css'] as $css):?><link rel="stylesheet" href="<?= e(asset('css/'.$css)) ?>"><?php endforeach;?>
+</head>
+<?php $currentPath=trim((string)parse_url($_SERVER['REQUEST_URI']??'',PHP_URL_PATH),'/');$role=auth()['role']??null;$dashboardMode=auth()&&(bool)preg_match('#/(admin|author|editor)(/|$)#',$currentPath);$authMode=str_ends_with($currentPath,'login'); ?>
+<body class="<?= $dashboardMode?'dashboard-mode':($authMode?'auth-mode':'public-mode') ?>">
+<?php if($dashboardMode):?>
+<div class="admin-shell"><aside class="admin-sidebar"><a class="admin-brand" href="<?= e(url(dashboard_path())) ?>"><b>H</b><span><strong>HNMU NEWS</strong><small><?= $role==='ADMIN'?'ADMIN PORTAL':($role==='EDITOR'?'EDITOR PORTAL':'CỔNG THÔNG TIN ĐẠI HỌC') ?></small></span></a><nav>
+<?php if($role==='ADMIN'):?><a href="<?= e(url('admin/dashboard')) ?>">▦ <span>Tổng quan</span></a><a href="<?= e(url('admin/users')) ?>">♙ <span>Người dùng</span></a><a href="<?= e(url('admin/categories')) ?>">□ <span>Chuyên mục</span></a><a href="<?= e(url('admin/posts')) ?>">▤ <span>Bài viết</span></a><a href="<?= e(url('admin/tags')) ?>">◇ <span>Thẻ</span></a><a href="<?= e(url('admin/comments')) ?>">◯ <span>Bình luận</span></a>
+<?php elseif($role==='EDITOR'):?><a href="<?= e(url('editor/dashboard')) ?>">⌁ <span>Dashboard</span></a><a href="<?= e(url('editor/posts/pending')) ?>">◷ <span>Bài chờ duyệt</span></a>
+<?php else:?><a href="<?= e(url('author/dashboard')) ?>">▥ <span>Dashboard</span></a><a href="<?= e(url('author/posts')) ?>">▤ <span>Bài viết của tôi</span></a><a href="<?= e(url('author/posts/create')) ?>">✎ <span>Viết bài</span></a><?php endif;?>
+</nav><form method="post" action="<?= e(url('logout')) ?>"><?= csrf_field() ?><button>⇥ <span>Đăng xuất</span></button></form></aside><div class="admin-workspace"><header class="admin-topbar"><strong><?= $role==='ADMIN'?'Quản trị hệ thống':($role==='EDITOR'?'Dashboard biên tập':'Dashboard tác giả') ?></strong><div><span><b><?= e(auth()['full_name']??'Thành viên') ?></b><small><?= $role==='ADMIN'?'Quản trị viên':($role==='EDITOR'?'Biên tập viên':'Tác giả') ?></small></span><i><?= e(mb_substr(auth()['full_name']??'H',0,1)) ?></i></div></header><main class="admin-content"><?= $content ?></main></div></div>
+<?php elseif($authMode):?>
+<main class="auth-page"><?= $content ?></main>
+<?php else:?>
+<div class="utility-bar"><div><span>Trường Đại học HNMU</span><span>Hotline: 024.123.4567</span></div><nav><a href="#">Cựu sinh viên</a><a href="#">Tuyển dụng</a><a href="#">English</a></nav></div>
+<header class="site-header"><a class="brand" href="<?= e(url()) ?>"><b>H</b><span><strong>HNMU NEWS</strong><small>CỔNG THÔNG TIN TRUYỀN THÔNG</small></span></a><button class="menu-toggle" type="button" aria-label="Mở menu">☰</button><nav class="main-nav"><a href="<?= e(url()) ?>">Trang chủ</a><?php foreach(($navigationCategories??[]) as $navCategory):?><a href="<?= e(url('category/'.$navCategory['slug'])) ?>"><?= e($navCategory['name']) ?></a><?php endforeach;?></nav><div class="header-actions"><form class="header-search" action="<?= e(url('search')) ?>" method="get" data-api="<?= e(url('api/posts/search')) ?>"><input name="q" aria-label="Tìm kiếm" placeholder="Tìm bài viết..." value="<?= e($searchQuery??'') ?>" autocomplete="off"><button type="submit">⌕</button><div class="quick-results" hidden></div></form><?php if(auth()):?><a href="<?= e(url(dashboard_path())) ?>">Dashboard</a><?php else:?><a href="<?= e(url('login')) ?>">Đăng nhập</a><?php endif;?></div></header>
+<main class="container"><?= $content ?></main>
+<footer class="site-footer"><div><a class="brand" href="<?= e(url()) ?>"><b>H</b><span><strong>HNMU NEWS</strong><small>TRƯỜNG ĐẠI HỌC HNMU</small></span></a><p>Kênh tin tức chính thức cung cấp thông tin đào tạo, nghiên cứu khoa học, chuyển giao công nghệ và hoạt động sinh viên.</p></div><div><strong>Về chúng tôi</strong><a href="<?= e(url()) ?>">Giới thiệu chung</a><a href="<?= e(url('search')) ?>">Tin tức mới</a><a href="<?= e(url('login')) ?>">Khu vực thành viên</a></div><div><strong>Thông tin liên hệ</strong><p>Hà Nội, Việt Nam<br>Email: banbientap@hnmu.edu.vn<br>Điện thoại: 024.123.4567</p></div><small>© <?= date('Y') ?> HNMU News. Tất cả bản quyền được bảo lưu.</small></footer>
+<?php endif;?><script src="<?= e(asset('js/app.js')) ?>" defer></script></body></html>
